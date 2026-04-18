@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الموقع الإسلامي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D08A;
+    --gold-dark: #8B6914;
+    --green-dark: #1B3A2D;
+    --green-mid: #2C5F45;
+    --green-light: #3D7A5A;
+    --beige: #F5EDD8;
+    --beige-dark: #E8D8B4;
+    --beige-deeper: #D4B896;
+    --ink: #2A1F0E;
+    --ink-light: #4A3728;
+    --parchment: #FAF3E0;
+    --shadow: rgba(42, 31, 14, 0.15);
+    --font-main: 'Scheherazade New', 'Amiri', serif;
+    --font-display: 'Amiri', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-main);
+    background-color: var(--parchment);
+    color: var(--ink);
+    direction: rtl;
+    font-size: 18px;
+    line-height: 1.8;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(27, 58, 45, 0.06) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1' fill='%23C9A84C' opacity='0.15'/%3E%3Cpath d='M40 10 L43 37 L70 40 L43 43 L40 70 L37 43 L10 40 L37 37 Z' fill='none' stroke='%23C9A84C' stroke-width='0.3' opacity='0.1'/%3E%3C/svg%3E");
+  }
+
+  /* ========== ISLAMIC ORNAMENT ========== */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 28px;
+    letter-spacing: 8px;
+    margin: 10px 0;
+    opacity: 0.8;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-star {
+    color: var(--gold);
+    font-size: 20px;
+  }
+
+  /* ========== HEADER ========== */
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-dark) 100%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .header-top {
+    background: rgba(0,0,0,0.2);
+    text-align: center;
+    padding: 6px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+  }
+
+  .header-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .logo-emblem {
+    width: 52px;
+    height: 52px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.3);
+    flex-shrink: 0;
+  }
+
+  .logo-text h1 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .logo-text span {
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  nav ul li a {
+    display: block;
+    padding: 8px 16px;
+    color: #ddd;
+    text-decoration: none;
+    font-size: 16px;
+    font-family: var(--font-main);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    right: 16px;
+    left: 16px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  nav ul li a:hover {
+    color: var(--gold-light);
+    background: rgba(201, 168, 76, 0.1);
+  }
+  nav ul li a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--green-dark) !important;
+    font-weight: 700 !important;
+    padding: 8px 20px !important;
+    border-radius: 6px !important;
+  }
+  .nav-cta:hover {
+    background: var(--gold-light) !important;
+    transform: translateY(-1px);
+  }
+  .nav-cta::after { display: none !important; }
+
+  /* hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 80px 20px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(27,58,45,0.85) 0%, rgba(10,25,18,0.97) 100%);
+    z-index: 0;
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23C9A84C' stroke-width='0.8'%3E%3Cpolygon points='60,5 115,35 115,85 60,115 5,85 5,35'/%3E%3Cpolygon points='60,20 100,42 100,78 60,100 20,78 20,42'/%3E%3Ccircle cx='60' cy='60' r='30'/%3E%3Ccircle cx='60' cy='60' r='15'/%3E%3Cline x1='60' y1='5' x2='60' y2='115'/%3E%3Cline x1='5' y1='35' x2='115' y2='85'/%3E%3Cline x1='115' y1='35' x2='5' y2='85'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 14px;
+    padding: 6px 24px;
+    border-radius: 30px;
+    margin-bottom: 30px;
+    letter-spacing: 3px;
+    background: rgba(201, 168, 76, 0.1);
+  }
+
+  .hero-ayah {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+
+  .hero-ayah-ref {
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.75);
+    font-size: 19px;
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 2;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--green-dark);
+    font-family: var(--font-main);
+    font-size: 18px;
+    font-weight: 700;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(201, 168, 76, 0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #fff;
+    font-family: var(--font-main);
+    font-size: 18px;
+    padding: 13px 36px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    background: rgba(201, 168, 76, 0.08);
+  }
+
+  /* ========== SECTIONS ========== */
+  .section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-alt {
+    background: rgba(27, 58, 45, 0.04);
+    max-width: 100%;
+    padding: 0;
+  }
+  .section-alt .section { max-width: 1200px; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(201, 168, 76, 0.15);
+    color: var(--gold-dark);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 18px;
+    border-radius: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--green-dark);
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+
+  .section-subtitle {
+    color: var(--ink-light);
+    font-size: 17px;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.9;
+  }
+
+  /* ========== CARDS ========== */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    overflow: hidden;
+    transition: all 0.35s ease;
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(27, 58, 45, 0.15);
+    border-color: rgba(201, 168, 76, 0.5);
+  }
+
+  .card-banner {
+    height: 8px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  }
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 12px rgba(27,58,45,0.2);
+  }
+
+  .card-body {
+    padding: 24px;
+  }
+
+  .card-category {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-category::before {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .card-text {
+    font-size: 16px;
+    color: var(--ink-light);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid rgba(201, 168, 76, 0.15);
+  }
+
+  .card-meta {
+    font-size: 13px;
+    color: #999;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .card-link {
+    color: var(--gold-dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s;
+  }
+  .card-link:hover { color: var(--green-dark); }
+
+  /* ========== BOOKS SECTION ========== */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .book-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 12px var(--shadow);
+    cursor: pointer;
+  }
+  .book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(27,58,45,0.12);
+    border-color: var(--gold);
+  }
+
+  .book-cover {
+    width: 80px;
+    height: 108px;
+    background: linear-gradient(160deg, var(--green-dark) 0%, var(--green-light) 100%);
+    border-radius: 4px 10px 10px 4px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.25), -2px 0 0 rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .book-cover::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .book-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .book-author {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+  }
+
+  .book-badge {
+    display: inline-block;
+    background: rgba(201, 168, 76, 0.15);
+    color: var(--gold-dark);
+    font-size: 11px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+  }
+
+  /* ========== STATS BANNER ========== */
+  .stats-banner {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+    padding: 60px 20px;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    text-align: center;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    color: rgba(255,255,255,0.7);
+    font-size: 16px;
+  }
+  .stat-sep {
+    width: 1px;
+    background: rgba(201, 168, 76, 0.3);
+    align-self: stretch;
+  }
+
+  /* ========== ARTICLES ========== */
+  .article-card {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    transition: all 0.3s;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .article-card:hover {
+    transform: translateX(-4px);
+    border-color: var(--gold);
+    box-shadow: 0 6px 24px rgba(27,58,45,0.12);
+  }
+  .article-num {
+    font-family: var(--font-display);
+    font-size: 42px;
+    font-weight: 700;
+    color: rgba(201, 168, 76, 0.25);
+    line-height: 1;
+    flex-shrink: 0;
+    min-width: 56px;
+    text-align: center;
+  }
+  .article-body {}
+  .article-tag {
+    font-size: 12px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .article-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .article-excerpt {
+    font-size: 15px;
+    color: var(--ink-light);
+    line-height: 1.9;
+  }
+  .articles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ========== NEWSLETTER ========== */
+  .newsletter {
+    background: linear-gradient(135deg, var(--beige) 0%, var(--beige-dark) 100%);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 16px;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin: 80px 20px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .newsletter::before {
+    content: '❋';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 120px;
+    color: rgba(201, 168, 76, 0.08);
+  }
+  .newsletter h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--green-dark);
+    margin-bottom: 12px;
+  }
+  .newsletter p {
+    color: var(--ink-light);
+    font-size: 17px;
+    margin-bottom: 28px;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .newsletter-form input {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px 20px;
+    border: 1.5px solid rgba(201, 168, 76, 0.4);
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 16px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input:focus {
+    border-color: var(--gold);
+  }
+  .newsletter-form input::placeholder { color: #bbb; }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--green-dark);
+    color: rgba(255,255,255,0.8);
+    padding-top: 60px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .footer-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .footer-brand p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+  }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .social-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-col ul li a::before {
+    content: '◈';
+    font-size: 8px;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201, 168, 76, 0.15);
+    padding: 20px;
+    text-align: center;
+  }
+  .footer-bottom p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+  }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .header-main { padding: 12px 20px; }
+    nav { display: none; position: absolute; top: 100%; right: 0; left: 0; background: var(--green-dark); padding: 16px; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 4px; }
+    .hamburger { display: flex; }
+    .hero { min-height: 80vh; }
+    .hero-ayah { font-size: 26px; }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .stat-sep { display: none; }
+    .article-card { flex-direction: column; gap: 10px; }
+  }
+
+  @media (max-width: 480px) {
+    .section { padding: 50px 16px; }
+    .footer-main { grid-template-columns: 1fr; }
+    .newsletter { padding: 40px 20px; margin: 40px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+<header>
+  <div class="header-top">بسم الله الرحمن الرحيم</div>
+  <div class="header-main">
+    <a class="logo" href="#">
+      <div class="logo-emblem">☽</div>
+      <div class="logo-text">
+        <h1>الموقع الإسلامي</h1>
+        <span>نور العلم والهداية</span>
+      </div>
+    </a>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="#durus">الدروس</a></li>
+        <li><a href="#kutub">الكتب</a></li>
+        <li><a href="#maqalat">مقالات</a></li>
+        <li><a href="#muhadarat">محاضرات</a></li>
+        <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" onclick="document.getElementById('main-nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ منصة إسلامية تعليمية ✦</div>
+    <div class="hero-ayah">
+      ﴿ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴾
+    </div>
+    <p class="hero-ayah-ref">— سورة العلق، الآية الأولى —</p>
+    <p class="hero-desc">
+      رحلتك في طلب العلم الشرعي تبدأ هنا. دروس، كتب، ومحاضرات يقدمها نخبة من العلماء والمشايخ.
+    </p>
+    <div class="hero-actions">
+      <a href="#durus" class="btn-primary">ابدأ التعلم ◀</a>
+      <a href="#maqalat" class="btn-secondary">تصفح المقالات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ STATS ═══════════════════════════════ -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">+٥٠٠</div>
+      <div class="stat-label">درس مسجّل</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">+٢٠٠</div>
+      <div class="stat-label">كتاب إسلامي</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">+٣٠</div>
+      <div class="stat-label">عالم ومشايخ</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">+١٢ألف</div>
+      <div class="stat-label">طالب مستفيد</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ DURUS ═══════════════════════════════ -->
+<div id="durus">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">✦ الدروس</div>
+      <h2 class="section-title">دروس علمية شرعية منتقاة</h2>
+      <p class="section-subtitle">نقدم لكم دروساً في مختلف العلوم الإسلامية، من العقيدة والفقه إلى التفسير والحديث</p>
+      <div class="divider"><span class="divider-star">◈</span></div>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-banner"></div>
+        <div class="card-body">
+          <div class="card-icon">📖</div>
+          <div class="card-category">العقيدة الإسلامية</div>
+          <div class="card-title">شرح الطحاوية في بيان العقيدة السلفية</div>
+          <div class="card-text">سلسلة دروس متكاملة في شرح متن الطحاوية مع مناقشة مسائل الاعتقاد وبيان منهج أهل السنة والجماعة</div>
+          <div class="card-footer">
+            <span class="card-meta">🎓 ٤٨ درساً</span>
+            <a class="card-link" href="#">ابدأ الآن ←</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-banner"></div>
+        <div class="card-body">
+          <div class="card-icon">⚖️</div>
+          <div class="card-category">الفقه الإسلامي</div>
+          <div class="card-title">فقه العبادات على المذاهب الأربعة</div>
+          <div class="card-text">دراسة مقارنة في أحكام العبادات من طهارة وصلاة وزكاة وصيام وحج مع ذكر الأدلة والخلافات العلمية</div>
+          <div class="card-footer">
+            <span class="card-meta">🎓 ٦٢ درساً</span>
+            <a class="card-link" href="#">ابدأ الآن ←</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-banner"></div>
+        <div class="card-body">
+          <div class="card-icon">🌙</div>
+          <div class="card-category">علوم القرآن</div>
+          <div class="card-title">التفسير الموضوعي لسور القرآن الكريم</div>
+          <div class="card-text">منهج في تفسير القرآن الكريم بالجمع بين التفسير التحليلي والموضوعي مع الاستفادة من تراث علماء التفسير</div>
+          <div class="card-footer">
+            <span class="card-meta">🎓 ٣٥ درساً</span>
+            <a class="card-link" href="#">ابدأ الآن ←</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ KUTUB ═══════════════════════════════ -->
+<div class="section-alt" id="kutub">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">✦ الكتب</div>
+      <h2 class="section-title">مكتبة إسلامية ثرية</h2>
+      <p class="section-subtitle">أمهات الكتب وكتب المتون ومؤلفات العلماء المعاصرين في شتى العلوم الشرعية</p>
+      <div class="divider"><span class="divider-star">◈</span></div>
+    </div>
+    <div class="books-grid">
+      <div class="book-card">
+        <div class="book-cover">📚</div>
+        <div class="book-title">صحيح البخاري</div>
+        <div class="book-author">الإمام محمد بن إسماعيل البخاري</div>
+        <span class="book-badge">الحديث الشريف</span>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background: linear-gradient(160deg, #2C3E50, #4A235A);">📖</div>
+        <div class="book-title">تفسير ابن كثير</div>
+        <div class="book-author">الحافظ ابن كثير الدمشقي</div>
+        <span class="book-badge">التفسير</span>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background: linear-gradient(160deg, #6B3A2A, #A0522D);">🕌</div>
+        <div class="book-title">الموطأ</div>
+        <div class="book-author">الإمام مالك بن أنس</div>
+        <span class="book-badge">الفقه والحديث</span>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background: linear-gradient(160deg, #1A3A5C, #2E6B9E);">⭐</div>
+        <div class="book-title">رياض الصالحين</div>
+        <div class="book-author">الإمام النووي</div>
+        <span class="book-badge">التزكية</span>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background: linear-gradient(160deg, #3B2A1A, #7B5533);">🌿</div>
+        <div class="book-title">إحياء علوم الدين</div>
+        <div class="book-author">الإمام أبو حامد الغزالي</div>
+        <span class="book-badge">التصوف والسلوك</span>
+      </div>
+      <div class="book-card">
+        <div class="book-cover" style="background: linear-gradient(160deg, #1B3A2D, #2C7A50);">✨</div>
+        <div class="book-title">زاد المعاد</div>
+        <div class="book-author">الإمام ابن القيم الجوزية</div>
+        <span class="book-badge">السيرة النبوية</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ MAQALAT ═══════════════════════════════ -->
+<div id="maqalat">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">✦ مقالات</div>
+      <h2 class="section-title">أحدث المقالات والبحوث</h2>
+      <p class="section-subtitle">قراءات في الفكر الإسلامي المعاصر، ومعالجة قضايا العصر في ضوء الشريعة</p>
+      <div class="divider"><span class="divider-star">◈</span></div>
+    </div>
+    <div class="articles-grid">
+      <div class="article-card">
+        <div class="article-num">٠١</div>
+        <div class="article-body">
+          <div class="article-tag">العقيدة والتوحيد</div>
+          <div class="article-title">التوحيد الخالص وأثره في بناء الشخصية المسلمة</div>
+          <div class="article-excerpt">التوحيد هو أساس الدين وجوهره، وله أثر عميق في تشكيل شخصية المسلم وتوجيه سلوكه وتصرفاته في شتى مجالات الحياة…</div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-num">٠٢</div>
+        <div class="article-body">
+          <div class="article-tag">السيرة النبوية</div>
+          <div class="article-title">دروس من الهجرة النبوية في التخطيط والتوكل</div>
+          <div class="article-excerpt">تُعدّ الهجرة النبوية من مكة المكرمة إلى المدينة المنورة من أعظم الأحداث في تاريخ الإسلام، وفيها دروس خالدة تتعلق بالأخذ بالأسباب…</div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-num">٠٣</div>
+        <div class="article-body">
+          <div class="article-tag">الأخلاق الإسلامية</div>
+          <div class="article-title">الرحمة في الإسلام: مفهومها وتجلياتها في السيرة</div>
+          <div class="article-excerpt">الرحمة من أعظم القيم الإسلامية التي جاء الإسلام لترسيخها، وقد كان النبي ﷺ يتجلى فيه هذا الخلق في تعامله مع الناس على اختلافهم…</div>
+        </div>
+      </div>
+      <div class="article-card">
+        <div class="article-num">٠٤</div>
+        <div class="article-body">
+          <div class="article-tag">الفقه المعاصر</div>
+          <div class="article-title">المعاملات المالية الإسلامية في ضوء التحولات الاقتصادية</div>
+          <div class="article-excerpt">يواجه الاقتصاد الإسلامي تحديات جمّة في ظل العولمة الاقتصادية، ويبقى الاجتهاد الفقهي المنضبط المنهج الأمثل للتعامل مع المستجدات…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ MUHADARAT ═══════════════════════════════ -->
+<div class="section-alt" id="muhadarat">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">✦ محاضرات</div>
+      <h2 class="section-title">محاضرات العلماء والمشايخ</h2>
+      <p class="section-subtitle">استمع إلى كبار العلماء في مواضيع متنوعة تشمل الفقه والتفسير والحديث والتزكية</p>
+      <div class="divider"><span class="divider-star">◈</span></div>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(90deg, #2C5F45, #1B3A2D, #2C5F45);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background: linear-gradient(135deg, #6B3A2A, #A0522D);">🎙️</div>
+          <div class="card-category">محاضرة مميزة</div>
+          <div class="card-title">الإيمان باليوم الآخر وأثره في السلوك</div>
+          <div class="card-text">محاضرة قيّمة تتناول الإيمان باليوم الآخر وكيف يُحوّل هذا الاعتقاد السلوك الإنساني نحو الأفضل</div>
+          <div class="card-footer">
+            <span class="card-meta">⏱ ١ساعة ٢٠دقيقة</span>
+            <a class="card-link" href="#">استمع ←</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(90deg, #2C5F45, #1B3A2D, #2C5F45);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background: linear-gradient(135deg, #1A3A5C, #2E6B9E);">🏛️</div>
+          <div class="card-category">السيرة النبوية</div>
+          <div class="card-title">النبي ﷺ قائداً وحاكماً ومربياً</div>
+          <div class="card-text">استعراض شامل لجوانب القيادة في سيرة النبي محمد ﷺ وكيف يمكن الاستفادة منها في حياتنا المعاصرة</div>
+          <div class="card-footer">
+            <span class="card-meta">⏱ ٥٥ دقيقة</span>
+            <a class="card-link" href="#">استمع ←</a>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-banner" style="background: linear-gradient(90deg, #2C5F45, #1B3A2D, #2C5F45);"></div>
+        <div class="card-body">
+          <div class="card-icon" style="background: linear-gradient(135deg, #3B1A50, #7B3A9E);">🌟</div>
+          <div class="card-category">تزكية النفوس</div>
+          <div class="card-title">طريق الصلاح: كيف تبدأ رحلتك مع الله</div>
+          <div class="card-text">محاضرة روحانية تُرشدك إلى خطوات عملية لتزكية النفس وتقوية الصلة بالله عز وجل في زمن الفتن</div>
+          <div class="card-footer">
+            <span class="card-meta">⏱ ١ساعة ٥دقائق</span>
+            <a class="card-link" href="#">استمع ←</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ NEWSLETTER ═══════════════════════════════ -->
+<div id="contact">
+  <div class="newsletter">
+    <div class="ornament">❋ ✦ ❋</div>
+    <h2>اشترك في النشرة العلمية</h2>
+    <p>احصل على أحدث الدروس والمقالات والمحاضرات مباشرة في بريدك الإلكتروني</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="بريدك الإلكتروني ...">
+      <a href="#" class="btn-primary" style="padding:12px 28px; font-size:16px;">اشترك الآن</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <h3>☽ الموقع الإسلامي</h3>
+      <p>منصة تعليمية إسلامية متكاملة تسعى إلى نشر العلم النافع وتيسير طلب المعرفة الشرعية للجميع</p>
+      <div class="footer-socials">
+        <div class="social-btn">𝕏</div>
+        <div class="social-btn">ف</div>
+        <div class="social-btn">يت</div>
+        <div class="social-btn">تل</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#durus">الدروس العلمية</a></li>
+        <li><a href="#kutub">المكتبة الإسلامية</a></li>
+        <li><a href="#maqalat">المقالات</a></li>
+        <li><a href="#muhadarat">المحاضرات</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>العلوم الشرعية</h4>
+      <ul>
+        <li><a href="#">علم التفسير</a></li>
+        <li><a href="#">علم الحديث</a></li>
+        <li><a href="#">علم الفقه</a></li>
+        <li><a href="#">علم العقيدة</a></li>
+        <li><a href="#">اللغة العربية</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="#">📧 info@islamic-site.com</a></li>
+        <li><a href="#">📞 +966 50 000 0000</a></li>
+        <li><a href="#">📍 الرياض، المملكة العربية السعودية</a></li>
+        <li><a href="#">سياسة الخصوصية</a></li>
+        <li><a href="#">شروط الاستخدام</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>جميع الحقوق محفوظة <span>©</span> ١٤٤٦هـ — الموقع الإسلامي &nbsp;|&nbsp; <span>العلم نور والجهل ظلام</span></p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('main-nav').classList.remove('open');
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card, .book-card, .article-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
